@@ -8,6 +8,9 @@
   "bin": {
     "dmn-migrate": "bin/dmn-migrate"
   },
+  "engines": {
+    "node": ">= 24"
+  },
   "scripts": {
     "lint": "eslint .",
     "test": "mocha --reporter=spec --recursive test/spec",
@@ -35,7 +38,6 @@
   "license": "MIT",
   "dependencies": {
     "@bpmn-io/dmn-migrate": "^0.7.1",
-    "fast-glob": "^3.3.3",
     "mri": "^1.2.0"
   },
   "devDependencies": {

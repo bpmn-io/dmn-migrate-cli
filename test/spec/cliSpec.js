@@ -2,7 +2,6 @@ const { expect } = require('chai');
 
 const exec = require('execa').execaSync;
 
-const glob = require('fast-glob').sync;
 
 const path = require('path');
 
@@ -65,7 +64,7 @@ describe('cli', function() {
     expect(result.stdout).to.include('Done.');
     expect(result.stderr).to.eql('');
 
-    const migrated = glob('**/*.dmn', { cwd: tmpdir });
+    const migrated = fs.globSync('**/*.dmn', { cwd: tmpdir });
 
     expect(migrated).to.have.length(2);
 

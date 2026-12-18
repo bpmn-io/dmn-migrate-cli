@@ -3,8 +3,6 @@
 const fs = require('fs');
 const path = require('path');
 
-const glob = require('fast-glob').sync;
-
 const {
   migrateDiagram,
   TARGET_DMN_VERSION
@@ -63,7 +61,7 @@ function parseTransforms(args) {
     // read from stdin
     inputs = [ 0 ];
   } else {
-    inputs = inputs.map(glob).flat();
+    inputs = inputs.flatMap(glob);
   }
 
   if (!output) {
@@ -132,3 +130,7 @@ run().catch(error => {
 
   process.exit(1);
 });
+
+function glob(pattern) {
+  return fs.globSync(pattern).filter(file => fs.statSync(file).isFile());
+}

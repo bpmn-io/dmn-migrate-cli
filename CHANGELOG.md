@@ -6,6 +6,13 @@ All notable changes to [dmn-migrate-cli](https://github.com/bpmn-io/dmn-migrate-
 
 ___Note:__ Yet to be released changes appear here._
 
+* `CHORE`: use Node built-in `fs.globSync`
+* `DEPS`: drop `fast-glob`
+
+### Breaking Changes
+
+* Node 24 is required to use this tool. Make sure to update.
+
 ## 0.4.0
 
 * `DEPS`: update to `@bpmn-io/dmn-migrate@0.7.1`
